@@ -1,4 +1,7 @@
-File **headersparser.js** implements **HeadersParser** class in **global**.
+*File **headersparser.js** implements **HeadersParser** class in **global**.*
+
+***
+
 
 There's no use to implement all messages headers declared in IANA, because no script requires all of them, and syntax may differ with protocol ( http, mime ...).
 
