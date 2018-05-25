@@ -21,7 +21,7 @@ On worker context:
 `self.global = self;`
 
 ## Hybrid
-* headersparser
+* [headersparser](../HeadersParser)
 
 ## NodeJS
 * node
