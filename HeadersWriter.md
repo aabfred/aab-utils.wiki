@@ -78,3 +78,23 @@ On multi, only one declaration may be ignored.
 To remove a header, value should be **undefined**, **null**, **NaN**, **Infinity** or **-Infinity**.
 
 ie: `writer.write( headers, { encodings: null })` will remove *content-encoding* from headers.
+
+## Methods for parse parameter
+They are identical as HeadersParser ones, prefixed with "_".
+Prefix should be ignored when **write** parameter is not a function.
+
+Arguments are identical except that **text** is replaced with **value** and **old**.
+
+In example, **list( set, text )** parsing method will be implemented as **_list( set, value, old )** writing method.
+
+## Further methods & properties
+### HeadersWriter.prototype.old( value, old )
+Returns a new value completed with old when defined.
+
+### HeadersWriter.prototype.render( value )
+Returns a new value that can be quoted or encoded if needed.
+
+### HeadersWriter.prototype.flatten( sep, parts, sort=false )
+Merge parts using separator, rendering each element.
+
+Merge may be recursive if sep is an array. When recursive, only deeper level is rendered, and only higher level may be sorted.
