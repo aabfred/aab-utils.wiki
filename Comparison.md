@@ -36,7 +36,7 @@ Objects:
 |:-----|:-------|
 | `[]` | array |
 | `{}`, `Object.create(null)` | plain |
-| `(function*(){})()` | generator |
+| `( function*(){} )()` and `( async function*(){} )()` | generator |
 | TypedArray, DataView, Buffer | binary |
 | Date | date |
 | Error | error |
@@ -56,7 +56,7 @@ Browser specific:
 | Element | element |
 | EventTarget | eventtarget |
 
-Functions:
+Functions *( optionally async )*:
 
 | data | result |
 |:-----|:-------|
@@ -76,10 +76,14 @@ Acts as [compareFunction in Array.prototype.sort()](https://developer.mozilla.or
 Returns -1, 0, 1, or defaultValue when no comparison possible.
 
 ## Comparison.equal( a, b )
-Returns a boolean, true if compare( defaultValue=1 ) is 0.
+Returns a boolean, true if **compare( defaultValue=1 )** is 0.
 
 ## Comparison.isAsync( any )
-Returns a boolean, true when argument is a Promise or an async function or generator.
+Returns a boolean, true when argument is:
+* Promise
+* AsyncGenerator: `( async function*(){} )()`
+* AsyncGeneratorFunction: `async function*(){}`
+* AsyncFunction: `async function(){}` or `async () => {}`
 
 ## Comparison.isEmpty( any )
 Returns a boolean, true when argument can be converted to **undefined** type.
