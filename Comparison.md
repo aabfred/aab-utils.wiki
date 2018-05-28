@@ -66,7 +66,7 @@ Functions *( optionally async )*:
 | `class{}` | class |
 
 ## Comparison.convert( type, data )
-Returns data converted to type or undefined on no conversion possible.
+Returns data converted to type or undefined when not converd.
 
     const date = Comparison.convert( "date", { year: 2018, month: 12, day: 25, hours: 12 });
 
@@ -103,27 +103,36 @@ Converts TypedArray to string.
 ## Comparison.plain( object, options={} )
 Returns a flatten object assigning all prototypes properties.
 
-Available options ( in addition with keys() options ):
-* proto: if defined, stops inspection on proto
-* noundefined: when value is undefined, ignore property
-* nomethods: on method, ignore property
+Available options *( in addition with keys() options )*:
+* **proto**: if defined, stops inspection on proto
+* **noundefined**: when value is undefined, ignore property
+* **nomethods**: on method, ignore property
+
+Example:
+
+    const a = { a: 1 },
+          b = Object.create( a );
+    b.b = 2;
+    const c = Comparison.plain( b );
+
+Then **c** will be: `{ a: 1, b: 2 }`
 
 ## Comparison.entries( object, options={} )
-Returns a pairs array from Comparison.plain().
+Returns a pairs array from **Comparison.plain()**.
 
 ## Comparison.properties( object, options={} )
-Returns a Comparison.keys() array from Comparison.plain().
+Returns a Comparison.keys() array from **Comparison.plain()**.
 
 # Further methods & properties
 ## Comparison.define( class, options={} )
-Add new class to Comparison. Returns true if class is not already defined.
+Add new class to **Comparison**. Returns true if class is not already defined.
 
 Value for **Comparison.type()** will be class name to lower case.
 
 
 Available options:
-* **priority**: index in **Comparison.PRIORITY**. *Default is before "instance" type*
-* **precedence**: index in **Comparison.PRECEDENCE**. *Default is before "instance" type*
+* **priority**: index in **Comparison.PRIORITY**. *Default is before **instance** type*
+* **precedence**: index in **Comparison.PRECEDENCE**. *Default is before **instance** type*
 * **convert**: object of converters where key is source type of data to convert, and value is `data => result | undefined`
 * **compare**: function comparing 2 instances of declared class, as `( a, b ) => -1 | 0 | 1 | undefined`
 * **empty**: converter to **undefined** type, as `data => null | undefined`
@@ -132,15 +141,15 @@ Available options:
 Array of values for **undefined** type.
 
 ## Comparison.CLASSES
-Array of classes for **type()**.
+Array of classes for **Comparison.type()**.
 
 ## Comparison.PRIORITY
-Array of types to define a value on **compare()** when no comparison possible and types differs.
+Array of types to define a value on **Comparison.compare()** when no comparison possible and types differs.
 
 ## Comparison.PRECECENCE
-Array of types to define type precedence to reorder **compare()** arguments.
+Array of types to define type precedence to reorder **Comparison.compare()** arguments.
 
-For example, `compare([1,2], new Set([2,1]))` would not be equal with `compare(new Set([2,1]), [1,2])` without precedence while second argument is converted to first type.
+For example, `compare( [1,2], new Set([2,1]) )` would not be equal with `compare( new Set([2,1]), [1,2] )` without precedence since second argument is converted to first type.
 
 ## Comparison.SYMBOLS
 Object for symbols having an internal meaning.
@@ -149,5 +158,5 @@ Object for symbols having an internal meaning.
 Object tree of converters having 2 levels *( key1 destination type, key2 is source type )*.
 
 ## Comparison.COMPARE
-Object of comparators where key is type.
+Object of comparators *( key is type )*.
 
