@@ -1,6 +1,6 @@
 *File **headerswriter.js** implements **HeadersWriter** class in **global**.*
 
-***Note:*** *As **HeadersWriter** inherits from **HeadersParser**, import [headerparser.js](HeaderParser) before importing **headerswriter.js**.*
+***Note:*** *As **HeadersWriter** inherits from **HeadersParser**, import [headerparser.js](HeadersParser) before importing **headerswriter.js**.*
 
 ***
 
