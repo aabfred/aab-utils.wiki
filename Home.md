@@ -22,6 +22,8 @@ On worker context:
 
 ## Hybrid
 * [headersparser](HeadersParser)
+* [headerswriter](HeadersWriter)
+* [comparison](Comparison)
 
 ## NodeJS
 * [node](node)
