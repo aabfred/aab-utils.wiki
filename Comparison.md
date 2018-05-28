@@ -114,10 +114,36 @@ Returns a Comparison.keys() array from Comparison.plain().
 ## Comparison.define( class, options={} )
 Add new class to Comparison. Returns true if class is not already defined.
 
+Value for **Comparison.type()** will be class name to lower case.
+
+
 Available options:
-* name: string returned by type(). Default is class name to lower case.
-* priority: index in Comparison.PRIORITY. Default is before "instance" type.
-* precedence: index in Comparison.PRECEDENCE. Default is before "instance" type.
-* convert: object of converters where key is source type of data to convert. Converter is: `data => result | undefined`
-* compare: function comparing 2 instances of declared class. `( a, b ) => -1 | 0 | 1 | undefined`
-* empty: converter to "undefined" type: `data => null | undefined`
+* **priority**: index in **Comparison.PRIORITY**. *Default is before "instance" type*
+* **precedence**: index in **Comparison.PRECEDENCE**. *Default is before "instance" type*
+* **convert**: object of converters where key is source type of data to convert, and value is `data => result | undefined`
+* **compare**: function comparing 2 instances of declared class, as `( a, b ) => -1 | 0 | 1 | undefined`
+* **empty**: converter to **undefined** type, as `data => null | undefined`
+
+## Comparison.NULL
+Array of values for **undefined** type.
+
+## Comparison.CLASSES
+Array of classes for **type()**.
+
+## Comparison.PRIORITY
+Array of types to define a value on **compare()** when no comparison possible and types differs.
+
+## Comparison.PRECECENCE
+Array of types to define type precedence to reorder **compare()** arguments.
+
+For example, `compare([1,2], new Set([2,1]))` would not be equal with `compare(new Set([2,1]), [1,2])` without precedence while second argument is converted to first type.
+
+## Comparison.SYMBOLS
+Object for symbols having an internal meaning.
+
+## Comparison.CONVERT
+Object tree of converters having 2 levels *( key1 destination type, key2 is source type )*.
+
+## Comparison.COMPARE
+Object of comparators where key is type.
+
