@@ -2,7 +2,8 @@
 
 ***
 
-# Comparison.type( any )
+# Common use
+## Comparison.type( any )
 Returns a string indicating the type of the operand.
 
 
@@ -64,21 +65,59 @@ Functions:
 | `function*(){}` | generatorfunction |
 | `class{}` | class |
 
-# Comparison.convert( type, data )
+## Comparison.convert( type, data )
 Returns data converted to type or undefined on no conversion possible.
 
     const date = Comparison.convert( "date", { year: 2018, month: 12, day: 25, hours: 12 });
 
-# Comparison.compare( a, b, defaultValue=0 )
+## Comparison.compare( a, b, defaultValue=0 )
 Acts as [compareFunction in Array.prototype.sort()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort).
 
 Returns -1, 0, 1, or defaultValue when no comparison possible.
 
-# Comparison.equal( a, b )
+## Comparison.equal( a, b )
 Returns a boolean, true if compare( defaultValue=1 ) is 0.
 
-# Comparison.isAsync( any )
+## Comparison.isAsync( any )
 Returns a boolean, true when argument is a Promise or an async function or generator.
 
-# Comparison.isEmpty( any )
+## Comparison.isEmpty( any )
 Returns a boolean, true when argument can be converted to **undefined** type.
+
+# Utils
+## Comparison.string2binary( binstring )
+Converts binary string to Uint16Array.
+
+## Comparison.binary2string( TypedArray )
+Converts TypedArray to string.
+
+## Comparison.keys( object, options={} )
+* No options: returns sorted property names & symbols
+* `options={ nosymbols: true }`: returns sorted property names
+* `options={ visible: true }`: returns sorted keys
+
+## Comparison.plain( object, options={} )
+Returns a flatten object assigning all prototypes properties.
+
+Available options ( in addition with keys() options ):
+* proto: if defined, stops inspection on proto
+* noundefined: when value is undefined, ignore property
+* nomethods: on method, ignore property
+
+## Comparison.entries( object, options={} )
+Returns a pairs array from Comparison.plain().
+
+## Comparison.properties( object, options={} )
+Returns a Comparison.keys() array from Comparison.plain().
+
+# Further methods & properties
+## Comparison.define( class, options={} )
+Add new class to Comparison. Returns true if class is not already defined.
+
+Available options:
+* name: string returned by type(). Default is class name to lower case.
+* priority: index in Comparison.PRIORITY. Default is before "instance" type.
+* precedence: index in Comparison.PRECEDENCE. Default is before "instance" type.
+* convert: object of converters where key is source type of data to convert. Converter is: `data => result | undefined`
+* compare: function comparing 2 instances of declared class. `( a, b ) => -1 | 0 | 1 | undefined`
+* empty: converter to "undefined" type: `data => null | undefined`
